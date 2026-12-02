@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 运行时数据（首次启动自动生成）
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# 开发工具
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# 测试 / 截图临时产物
+docs/__pycache__/
+*.log

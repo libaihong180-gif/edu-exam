@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduExam · 在线考试培训系统</title>
+  <meta name="description" content="EduExam 在线考试培训系统 - 学员端与管理端双系统架构Demo">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- 登录页 -->
+  <div id="loginView" class="login-view">
+    <div class="login-bg-shape shape-one"></div>
+    <div class="login-bg-shape shape-two"></div>
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark">E</div>
+        <h1>EduExam</h1>
+        <p>在线考试培训系统</p>
+        <div class="brand-features">
+          <div><span class="feature-dot"></span>课程学习 · 进度追踪</div>
+          <div><span class="feature-dot"></span>智能组卷 · 在线考试</div>
+          <div><span class="feature-dot"></span>成绩分析 · 错题巩固</div>
+        </div>
+        <div class="brand-footer">学员端 + 管理端 双系统架构</div>
+      </div>
+      <div class="login-form">
+        <h2>欢迎回来</h2>
+        <p class="login-sub">登录后开始你的学习与测评之旅</p>
+        <label class="field-label" for="username">账号</label>
+        <input id="username" class="input" type="text" placeholder="请输入用户名" autocomplete="username" value="student01">
+        <label class="field-label" for="password">密码</label>
+        <input id="password" class="input" type="password" placeholder="请输入密码" autocomplete="current-password" value="123456">
+        <div id="loginError" class="login-error"></div>
+        <button id="loginBtn" class="btn btn-primary btn-block">登 录</button>
+        <div class="login-divider"><span>或使用演示账号快速进入</span></div>
+        <div class="quick-row">
+          <button id="quickStudent" class="quick-btn"><span class="quick-avatar student">学</span><span><b>学员端</b><small>student01</small></span></button>
+          <button id="quickAdmin" class="quick-btn"><span class="quick-avatar admin">管</span><span><b>管理端</b><small>admin</small></span></button>
+        </div>
+        <p class="login-tip">演示账号密码统一为 123456 · 数据保存在本地 SQLite</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主应用 -->
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark small">E</div>
+        <div class="brand-title">EduExam <span>在线考试培训系统</span></div>
+      </div>
+      <div class="mode-switch" id="modeSwitch">
+        <button data-mode="student" class="active">学员端</button>
+        <button data-mode="admin">管理端</button>
+      </div>
+      <div class="topbar-right">
+        <div class="user-chip" id="userChip"></div>
+        <button id="logoutBtn" class="icon-btn" title="退出登录">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M10 17l5-5-5-5M4 12h11M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside id="sidebar" class="sidebar"></aside>
+      <main id="main" class="main"></main>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
